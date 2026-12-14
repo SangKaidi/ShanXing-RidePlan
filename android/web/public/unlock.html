@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>导入高德配置</title>
+<style>
+*{box-sizing:border-box} body{margin:0;padding:22px;background:#f3f8f5;color:#143535;font:16px/1.65 system-ui,sans-serif}
+header{color:#007456;font-size:15px;font-weight:700;margin:6px 0 26px}
+h1{font-size:24px;margin:0 0 6px}p{margin:0 0 18px;color:#48635c;font-size:14px}
+section{background:white;padding:20px 18px;border-radius:17px}
+label{font-weight:650;font-size:14px}input{display:block;font:18px monospace;letter-spacing:2px;background:#f4f7f6;border:1px solid #b9d2cc;border-radius:9px;padding:13px;width:100%;margin:8px 0}
+input:focus{outline:2px solid #087958}button{display:block;width:100%;padding:12px;border:0;background:transparent;color:#067353;font-size:16px;font-weight:650;line-height:1.6;border-radius:11px}
+#confirm{background:#007456;color:#fff;margin:16px 0 6px}small{display:block;font-size:13px;color:#5a6d6a;margin:17px 3px}
+#error{color:#ac4121;font-size:14px}button:disabled{opacity:.6}
+</style></head>
+<body>
+<header>山行路书　/　高德服务</header>
+<section><h1>输入个人激活码</h1>
+<p>已选中加密文件。请输入生成这份文件时显示的四组字符。</p>
+<label for="pin">16 位激活码</label><input type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="26" id="pin" placeholder="不区分大小写">
+<div id="error" role="alert"></div>
+<button id="confirm">激活</button>
+<button id="cancel">取消导入</button></section>
+<small>仅在本机解密。成功后会替换当前高德配置，失败时保留原配置。请勿使用他人的激活文件。</small>
+<script>
+const pin=document.getElementById('pin'), go=document.getElementById('confirm'), cancel=document.getElementById('cancel'), err=document.getElementById('error');
+function failed(message){pin.disabled=go.disabled=cancel.disabled=false;go.textContent='激活';err.textContent=message;pin.select()}
+go.onclick=()=>{
+ const s=pin.value.toUpperCase().replace(/[\s-]/g,'');
+ if(!/^[23456789A-HJ-NP-Z]{16}$/.test(s))return failed('请检查激活码是否完整。');
+ if(!window.LocalUnlock)return failed('请在山行路书中导入文件。');
+ pin.disabled=go.disabled=cancel.disabled=true;err.textContent='';go.textContent='正在本机验证…';window.LocalUnlock.open(s)
+}
+cancel.onclick=()=>window.LocalUnlock?.cancel();
+pin.onkeydown=e=>{if(e.key==='Enter')go.click()}
+</script></body></html>

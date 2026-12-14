@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; frame-src 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>山行路书 · 生成个人激活码</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f3;color:#102e2e;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:600px;margin:0 auto;padding:23px 18px 36px}
+header{display:flex;align-items:center;gap:10px;color:#006448;font-size:17px;font-weight:700;margin:0 0 19px}
+header span{font-size:12px;margin-left:auto;border:1px solid #b5d8c8;padding:3px 10px;border-radius:25px}
+section{padding:26px 28px;border-radius:20px;background:white;box-shadow:0 4px 18px #15383109}
+h1{font-size:25px;letter-spacing:-.5px;margin:0 0 7px;line-height:1.35}
+p,li{font-size:14px;color:#47615d;margin:4px 0 18px}ol{padding:0 0 0 22px}li{margin:0 0 7px}label{display:block;font-weight:650;font-size:15px;margin:16px 0 6px}
+small{font-size:12px;font-weight:400;color:#59716c}
+input{width:100%;font:16px system-ui;padding:12px;border-radius:9px;border:1px solid #cddcd7;background:#f8fbfa;color:#13332d}
+input:focus{outline:2px solid #008663}button,a{font:600 15px system-ui;display:block;cursor:pointer;text-align:center;width:100%;padding:14px 6px;border-radius:10px;text-decoration:none}
+button{background:none;border:0;color:#006c50}button.main,a{background:#007757;color:#fff;margin-top:20px}
+button:disabled{opacity:.6;cursor:default}.tip{margin:15px 0 0;background:#fff5e8;color:#754516;padding:12px;border-radius:9px;font-size:13px}
+output{display:block;font:bold clamp(15px,4.8vw,26px)/1.5 Consolas,monospace;color:#006644;background:#e6f6ef;border-radius:10px;padding:16px 6px;margin:10px 0 20px;text-align:center;white-space:pre}
+aside{font-size:13px;color:#546c67;margin:16px 5px}.error{font-size:14px;color:#a23824;margin-top:12px}.error:empty{display:none}
+@media(max-width:430px){section{padding:21px 16px}h1{font-size:23px}}
+</style></head>
+<body><main>
+<header><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#007857"/><path d="M6 26 15 10 21 20 24 15 30 26H25L24 24 21 28 15 17 10 26Z" fill="#efffb0"/><circle cx="25" cy="9" r="2.3" fill="white"/></svg>山行路书<span>离线工具 · 1.2</span></header>
+<section id="start"><h1>生成个人激活码</h1>
+<p>把自己的高德配置加密后传到安卓手机。全程在本机处理，网页不会联网或保存输入。</p>
+<label for="web">Web 服务 Key　<small>必填 · 搜索与骑行</small></label>
+<input id="web" type="password" placeholder="粘贴 Web 服务类型的 Key" autocomplete="off" spellcheck="false" maxlength="80">
+<label for="js">Web 端（JS API）Key　<small>选填 · 高德底图</small></label>
+<input id="js" type="password" placeholder="粘贴 Web 端类型的 Key" autocomplete="off" spellcheck="false" maxlength="80">
+<label for="security">JS 安全密钥　<small>与第二栏配对</small></label>
+<input id="security" type="password" placeholder="来自同一行的安全密钥" autocomplete="off" spellcheck="false" maxlength="80">
+<div role="alert" class="error" id="error"></div>
+<button type="button" id="generate" class="main">生成激活码和配置文件</button>
+<div class="tip">请在自己信任的设备离线打开本文件。不要把 Key 发给作者、群友或第三方网站。</div>
+</section>
+<section id="result" hidden>
+<h1>接下来，在手机上激活</h1>
+<p>本次的 16 位激活码，只能打开本次生成的配置文件。</p>
+<output id="code" aria-label="个人激活码"></output>
+<ol><li>下载下方文件，把它单独传到自己的手机。</li><li>打开山行路书，进设置，点「导入激活文件」，选择刚传的 .sx1 文件。</li><li>照着上方的四组字符输入，再点「激活」。</li></ol>
+<a id="save" download="ShanXing.sx1">下载配置文件</a>
+<div class="tip">请分开保管激活码和文件。关闭此页后无法找回激活码，丢失时需用自己的 Key 重新生成一对。</div>
+<button id="reset">清空本页</button>
+</section>
+<aside>在手机上直接填 Key 也可以，无需本工具。激活码只负责解密，不能开通高德服务、获得配额或授予路线导出权。</aside>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), abc="23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+const bytes=s=>new TextEncoder().encode(s);
+let href="", run=0;
+function clearAll(){
+ ++run;
+ if(href)URL.revokeObjectURL(href);
+ href="";
+ el("save").removeAttribute("href");
+ el("code").textContent="";
+ for(const k of ["web","js","security"])el(k).value="";
+ el("error").textContent="";
+ el("generate").disabled=false;
+ el("result").hidden=true;el("start").hidden=false;
+}
+el("reset").onclick=clearAll;
+el("start").addEventListener("input",()=>{el("error").textContent=""});
+window.addEventListener("pagehide",clearAll);
+el("generate").onclick=async()=>{
+ const attempt=++run;
+ const error=msg=>{el("error").textContent=msg};
+ if(!["file:","http:","https:"].includes(location.protocol)||!window.isSecureContext||!crypto.subtle)return error("请将文件下载到电脑，用新版 Chrome 或 Edge 离线打开。");
+ if(location.protocol!=="file:"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1")return error("请下载本文件并从本地打开。");
+ const [web,js,security]=["web","js","security"].map(k=>el(k).value.trim());
+ const valid=s=>/^[A-Za-z0-9_-]{32}$/.test(s);
+ if(!valid(web))return error("请完整粘贴 32 位 Web 服务 Key。");
+ if((js||security)&&(!valid(js)||!valid(security)))return error("JS Key 和安全密钥需要配对填写，也可以两栏一起留空。");
+ if(js&&new Set([web,js,security]).size!==3)return error("三个值不能相同，请核对高德控制台的对应列。");
+ el("generate").disabled=true;error("");
+ try{
+  const rand=n=>crypto.getRandomValues(new Uint8Array(n));
+  const pin=Array.from(rand(16),x=>abc[x&31]).join(""),salt=rand(16),iv=rand(12);
+  const base=await crypto.subtle.importKey("raw",bytes(pin),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt,iterations:210000},base,{name:"AES-GCM",length:256},false,["encrypt"]);
+  const plain=bytes(JSON.stringify({web,js,security}));
+  const encrypted=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:bytes("cn.shanxing.rideplan/SXK1"),tagLength:128},key,plain);
+  plain.fill(0);
+  if(attempt!==run)return;
+  const file=new Blob([bytes("SXK1"),salt,iv,encrypted],{type:"application/octet-stream"});
+  href=URL.createObjectURL(file);
+  el("save").href=href;
+  const name="ShanXing-"+Array.from(salt.slice(0,3),x=>x.toString(16).padStart(2,"0")).join("")+".sx1";
+  el("save").download=name;
+  el("save").textContent="下载 "+name;
+  el("code").textContent=pin.match(/.{4}/g).join("  ");
+  for(const k of ["web","js","security"])el(k).value="";
+  el("start").hidden=true;el("result").hidden=false;
+ }catch{error("生成失败。请用新版 Chrome 或 Edge 直接打开下载的 HTML 文件。")}
+ finally{el("generate").disabled=false}
+}
+</script></body></html>

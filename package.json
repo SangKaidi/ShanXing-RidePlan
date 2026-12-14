@@ -1,0 +1,44 @@
+{
+  "name": "rideplan",
+  "version": "1.0.0",
+  "description": "公路车骑行路书规划器",
+  "scripts": {
+    "test": "vitest run",
+    "start": "node server/index.ts",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "e2e": "playwright test",
+    "probe": "node scripts/probe.mjs",
+    "routes": "node scripts/routes.ts",
+    "format": "prettier --write src server/*.ts tests scripts *.config.ts tsconfig.json",
+    "android:web": "tsc -p android --noEmit && vite build --config android/vite.config.ts"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "gcoord": "^1.0.8",
+    "idb-keyval": "^6.3.0",
+    "leaflet": "1.9",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "xmllint-wasm": "^5.3.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.2.0",
+    "prettier": "^3.10.2",
+    "typescript": "5.9",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

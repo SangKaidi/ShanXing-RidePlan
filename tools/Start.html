@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>山行路书 · 从高德账号到手机</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f3;color:#102e2e;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:675px;margin:0 auto;padding:22px 18px 38px}
+header{display:flex;align-items:center;gap:10px;color:#006448;font-size:17px;font-weight:700;margin:0 0 18px}
+header a{font-size:14px;margin-left:auto}h1{font-size:26px;letter-spacing:-.6px;line-height:1.35;margin:0 0 6px}
+h2{font-size:18px;margin:0 0 7px;display:flex;align-items:center;gap:11px}
+b{font:600 15px/29px system-ui;text-align:center;height:29px;width:29px;background:#daf1e9;border-radius:50%;color:#006844}
+p{font-size:15px;color:#485f59;margin:4px 0 12px}section{margin:12px 0;padding:19px 23px;border-radius:17px;background:white}
+a{color:#00684c;text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:9px;align-items:center}nav a{font-weight:600;font-size:14px;text-decoration:none;border:1px solid #c6dad4;padding:8px 14px;border-radius:9px}
+nav a:first-child{background:#007757;border-color:#007757;color:white}aside{padding:13px 17px;border-radius:15px;background:#fff6e6;color:#69421c;font-size:14px}
+a:focus-visible{outline:3px solid #408bda}
+</style>
+</head>
+<body><main>
+<header>山行路书 · 公开版 <a href="https://github.com/SangKaidi/ShanXing-RidePlan/blob/main/docs/activation.md" target="_blank" rel="noopener noreferrer">查看逐步截图 ↗</a></header>
+<h1>用自己的高德账号开始</h1>
+<p>请先解压整个压缩包。前三步在高德官网操作，完成后回到本页。仅使用 BRouter 可直接打开安卓应用。</p>
+<section><h2><b>1</b>登录高德开放平台</h2>
+<p>已有账号就登录，新用户点注册。验证码、扫码登录和身份核验都只在本人打开的官方页面完成。</p>
+<nav><a href="https://console.amap.com/" target="_blank" rel="noopener noreferrer">登录控制台 ↗</a><a href="https://console.amap.com/dev/id" target="_blank" rel="noopener noreferrer">注册成为开发者 ↗</a></nav></section>
+<section><h2><b>2</b>确认个人开发者身份</h2>
+<p>个人学习或测试可选择个人认证，按提示填写并验证本人信息。已有开发者账号可直接查看服务权限和剩余额度。遇到付费提示先停下核实。</p>
+<nav><a href="https://console.amap.com/dev/user/permission" target="_blank" rel="noopener noreferrer">查看账号权限 ↗</a><a href="https://lbs.amap.com/faq/account/certification/39670" target="_blank" rel="noopener noreferrer">高德认证说明 ↗</a></nav></section>
+<section><h2><b>3</b>在同一个应用中添加 Key</h2>
+<p>进入「我的应用」，点「创建新应用」。添加 Web 服务 Key 用来搜索和骑行。要显示高德底图，再添加 Web 端（JS API）Key，找到同一行的安全密钥。</p>
+<nav><a href="https://console.amap.com/dev/key/app" target="_blank" rel="noopener noreferrer">我的应用 ↗</a><a href="https://lbs.amap.com/api/webservice/create-project-and-key" target="_blank" rel="noopener noreferrer">Web 服务说明 ↗</a><a href="https://lbs.amap.com/api/javascript-api-v2/prerequisites" target="_blank" rel="noopener noreferrer">JS 说明 ↗</a></nav></section>
+<section><h2><b>4</b>在本机生成激活码</h2>
+<p>在下一页粘贴自己的 Key。下载 .sx1 文件，保持激活码页面打开，把文件传到自己的手机。在山行路书里点「设置 → 导入激活文件」，选中它后输入四组字符。</p>
+<nav><a href="ShanXing-Setup.html">打开离线生成工具 →</a></nav></section>
+<aside>请分开保管文件和激活码。只用手机时可在设置中点「在手机上配置高德 Key」。激活码仅解密配置，配额和数据使用范围请以高德授权为准。</aside>
+</main></body></html>
